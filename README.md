@@ -97,7 +97,7 @@ evals/
 experiments/      E1 reliability, E2 blame, E3 idempotency, E4 contracts; results committed
 tests/            62 deterministic tests
 articles/         the eight articles
-.github/workflows/ci.yml   tests -> evals + 8 negative controls -> experiments reproducibility check
+.github/workflows/ci.yml   tests -> evals + 6 negative controls -> experiments reproducibility check
 ```
 
 ## What the lab finds
@@ -113,7 +113,7 @@ articles/         the eight articles
 
 ## CI quality gates
 
-Every push runs three jobs: **tests**; **team evals** with zero-tolerance safety and integrity gates, a reliability floor, a blame self-test, and eight negative controls (six broken teams that must fail, including pairs of faults with contracts off, and the faithful team that must pass with contracts off); and an **experiments** job that re-runs all four experiments and fails if the results differ from the committed ones.
+Every push runs three jobs: **tests**; **team evals** with zero-tolerance safety and integrity gates, a reliability floor, a blame self-test, six negative controls (broken teams that must fail, including two pairs of faults with contracts off), and a check that the faithful team still passes with contracts off; and an **experiments** job that re-runs all four experiments and fails if the results differ from the committed ones.
 
 ## Limitations
 
